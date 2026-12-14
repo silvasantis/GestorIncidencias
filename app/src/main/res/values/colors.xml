@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta AZUL PASTEL - modo CLARO. Los mismos nombres existen en values-night/colors.xml. -->
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Primario: azul medio legible sobre blanco (texto de botones planos, foco, cursor) -->
+    <color name="md_primary">#3F6F9C</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#CFE4FA</color>
+    <color name="md_on_primary_container">#0B2A45</color>
+
+    <color name="md_secondary">#55606E</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#D9E7F5</color>
+    <color name="md_on_secondary_container">#121C28</color>
+
+    <color name="md_tertiary">#4E6A8A</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#D6E3FF</color>
+    <color name="md_on_tertiary_container">#0A1C33</color>
+
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+
+    <color name="md_background">#F8FAFD</color>
+    <color name="md_on_background">#191C20</color>
+    <color name="md_surface">#F8FAFD</color>
+    <color name="md_on_surface">#191C20</color>
+    <color name="md_surface_variant">#DEE3EB</color>
+    <color name="md_on_surface_variant">#42474E</color>
+    <color name="md_outline">#73777F</color>
+    <color name="md_outline_variant">#C3C7CF</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#F2F5F9</color>
+    <color name="md_surface_container">#ECF0F5</color>
+    <color name="md_surface_container_high">#E6EAF0</color>
+    <color name="md_surface_container_highest">#E0E5EB</color>
+    <color name="md_inverse_surface">#2E3135</color>
+    <color name="md_inverse_on_surface">#EFF0F6</color>
+    <color name="md_inverse_primary">#A7CBF0</color>
+
+    <!-- Botones rellenos, FAB y barra superior: el azul pastel "de marca" -->
+    <color name="pastel_boton">#A9CBEE</color>
+    <color name="pastel_on_boton">#0B2A45</color>
+    <color name="pastel_barra">#D7E8F8</color>
+    <color name="pastel_on_barra">#0B2A45</color>
+</resources>

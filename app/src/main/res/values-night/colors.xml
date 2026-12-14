@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta AZUL PASTEL - modo OSCURO. Mismos nombres que values/colors.xml. -->
+<resources>
+    <color name="md_primary">#A7CBF0</color>
+    <color name="md_on_primary">#0B3254</color>
+    <color name="md_primary_container">#284D70</color>
+    <color name="md_on_primary_container">#D1E4FA</color>
+
+    <color name="md_secondary">#BCC8D6</color>
+    <color name="md_on_secondary">#26313D</color>
+    <color name="md_secondary_container">#3A4756</color>
+    <color name="md_on_secondary_container">#D8E4F2</color>
+
+    <color name="md_tertiary">#B6C8E8</color>
+    <color name="md_on_tertiary">#1F3150</color>
+    <color name="md_tertiary_container">#364868</color>
+    <color name="md_on_tertiary_container">#D6E3FF</color>
+
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+
+    <color name="md_background">#111418</color>
+    <color name="md_on_background">#E1E2E8</color>
+    <color name="md_surface">#111418</color>
+    <color name="md_on_surface">#E1E2E8</color>
+    <color name="md_surface_variant">#42474E</color>
+    <color name="md_on_surface_variant">#C3C7CF</color>
+    <color name="md_outline">#8D9199</color>
+    <color name="md_outline_variant">#42474E</color>
+    <color name="md_surface_container_lowest">#0C0E12</color>
+    <color name="md_surface_container_low">#191C20</color>
+    <color name="md_surface_container">#1D2024</color>
+    <color name="md_surface_container_high">#282A2F</color>
+    <color name="md_surface_container_highest">#33353A</color>
+    <color name="md_inverse_surface">#E1E2E8</color>
+    <color name="md_inverse_on_surface">#2E3135</color>
+    <color name="md_inverse_primary">#3F6F9C</color>
+
+    <!-- En oscuro el pastel se mantiene en botones (con texto azul marino) y la barra es azul noche -->
+    <color name="pastel_boton">#A7CBF0</color>
+    <color name="pastel_on_boton">#0B3254</color>
+    <color name="pastel_barra">#1C2A3A</color>
+    <color name="pastel_on_barra">#D7E8F8</color>
+</resources>

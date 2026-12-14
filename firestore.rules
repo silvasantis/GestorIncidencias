@@ -1,0 +1,67 @@
+// firestore.rules
+// Pégalo en Firebase Console > Firestore Database > Reglas > Publicar
+// (o guárdalo en la raíz del proyecto si usas Firebase CLI: firebase deploy --only firestore:rules).
+// Sustituye las reglas de "modo de prueba" (allow read, write: if request.time < ...).
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Empleado con sesión iniciada por correo/contraseña (cuentas creadas por el administrador).
+    function autenticado() {
+      return request.auth != null
+          && request.auth.token.firebase.sign_in_provider == 'password'
+          && request.auth.token.email is string;
+    }
+
+    function textoEntre(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    function camposEditablesValidos(d) {
+      return textoEntre(d.titulo, 5, 100)
+          && textoEntre(d.descripcion, 10, 2000)
+          && d.categoria in ['Redes', 'Software', 'Hardware', 'Equipo']
+          && d.prioridad in ['Baja', 'Media', 'Alta', 'Crítica']
+          && d.estado in ['Abierta', 'En progreso', 'Resuelta']
+          && textoEntre(d.diagnosticoIA, 0, 2000);
+    }
+
+    match /incidencias/{incidenciaId} {
+      // READ: cualquier empleado autenticado (lista y detalle). Máximo 200 por consulta.
+      allow get: if autenticado();
+      allow list: if autenticado() && request.query.limit <= 200;
+
+      // CREATE: solo los campos esperados, autor = usuario autenticado, fechas del servidor.
+      allow create: if autenticado()
+        && request.resource.data.keys().hasOnly([
+             'codigo', 'titulo', 'descripcion', 'categoria', 'prioridad', 'estado',
+             'reportadoPor', 'creadoPorUid', 'diagnosticoIA', 'fechaCreacion', 'fechaActualizacion'])
+        && request.resource.data.keys().hasAll([
+             'codigo', 'titulo', 'descripcion', 'categoria', 'prioridad', 'estado',
+             'reportadoPor', 'creadoPorUid', 'diagnosticoIA', 'fechaCreacion', 'fechaActualizacion'])
+        && camposEditablesValidos(request.resource.data)
+        && textoEntre(request.resource.data.codigo, 5, 40)
+        && request.resource.data.estado == 'Abierta'
+        && request.resource.data.creadoPorUid == request.auth.uid
+        && request.resource.data.reportadoPor == request.auth.token.email
+        && request.resource.data.fechaCreacion == request.time
+        && request.resource.data.fechaActualizacion == request.time;
+
+      // UPDATE: cualquier empleado autenticado puede gestionar la incidencia (p. ej. técnico que
+      // cambia el estado), pero solo en los campos editables. codigo, autor y fecha de creación son inmutables.
+      allow update: if autenticado()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+             'titulo', 'descripcion', 'categoria', 'prioridad', 'estado', 'diagnosticoIA', 'fechaActualizacion'])
+        && camposEditablesValidos(request.resource.data)
+        && request.resource.data.fechaActualizacion == request.time;
+
+      // DELETE: solo quien la creó.
+      allow delete: if autenticado() && resource.data.creadoPorUid == request.auth.uid;
+    }
+
+    // Todo lo demás queda cerrado.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

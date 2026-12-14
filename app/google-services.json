@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "946555705614",
+    "project_id": "incidenciasapp-99301",
+    "storage_bucket": "incidenciasapp-99301.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:946555705614:android:bc0a8ee68b92a63f695f5f",
+        "android_client_info": {
+          "package_name": "com.app.incidencias"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBumphucWUZepns53jVN1PpPiSeMkUpxFk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
